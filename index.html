@@ -139,8 +139,11 @@
     </a-entity>
   </a-scene>
 
-  <!-- แถบปุ่ม UI: เปิด/ปิดเสียง และคำบรรยาย (Accessibility) -->
+  <!-- แถบปุ่ม UI: หมุนโมเดล เสียง และคำบรรยาย (Accessibility) -->
   <div class="bar">
+    <button id="btnRotateLeft" aria-label="หมุนแมวซ้าย">↶ หมุนซ้าย</button>
+    <button id="btnRotateReset" aria-label="รีเซ็ตมุมแมว">↺ กลาง</button>
+    <button id="btnRotateRight" aria-label="หมุนแมวขวา">หมุนขวา ↷</button>
     <button id="btnSound" class="on">🔊 เสียง: เปิด</button>
     <button id="btnCC" class="on">💬 คำบรรยาย: เปิด</button>
   </div>
@@ -195,6 +198,16 @@
       e.target.textContent = ccOn ? '💬 คำบรรยาย: เปิด' : '💬 คำบรรยาย: ปิด';
       if (!ccOn) cc.style.display = 'none';
     });
+
+    const cat = $('#cat');
+    let catAngle = 0;
+    const setCatAngle = angle => {
+      catAngle = angle;
+      cat.setAttribute('rotation', `0 ${catAngle} 0`);
+    };
+    $('#btnRotateLeft').addEventListener('click', () => setCatAngle(catAngle - 45));
+    $('#btnRotateRight').addEventListener('click', () => setCatAngle(catAngle + 45));
+    $('#btnRotateReset').addEventListener('click', () => setCatAngle(0));
   </script>
 </body>
 </html>
