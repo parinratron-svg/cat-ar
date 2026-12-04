@@ -67,8 +67,12 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #000;
+    html, body { margin: 0; height: 100%; overflow: hidden; background: transparent;
                  font-family: 'Kanit', system-ui, sans-serif; }
+    body > video { z-index: 0 !important; }
+    a-scene { position: fixed !important; top: 0; right: 0; bottom: 0; left: 0;
+              z-index: 1; background: transparent; }
+    a-scene canvas { background: transparent !important; }
     #hud { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10;
            background: rgba(42,27,92,.85); color: #fff; border-radius: 12px;
            padding: 10px 12px; font-size: 15px; line-height: 1.5; }
@@ -96,7 +100,7 @@
   <!-- ① แก้ได้: imageTargetSrc = ไฟล์ .mind ของการ์ดเป้าหมาย (สร้างจาก MindAR Compiler ดู README)
        filterMinCF / filterBeta ลดอาการโมเดลสั่น · ลองเพิ่ม/ลดแล้วจดผลในใบงานตอนที่ 3 -->
   <a-scene mindar-image="imageTargetSrc: assets/cat-card.mind; filterMinCF: 0.0001; filterBeta: 0.001"
-           color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights"
+           color-space="sRGB" renderer="alpha: true, colorManagement: true, physicallyCorrectLights"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
 
     <!-- ② แก้ได้: ไฟล์โมเดลและเสียง อยู่ในโฟลเดอร์ assets (ชื่อไฟล์ต้องตรงทุกตัวอักษร) -->
