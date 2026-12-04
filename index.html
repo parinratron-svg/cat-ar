@@ -142,6 +142,7 @@
   <!-- แถบปุ่ม UI: หมุนโมเดล เสียง และคำบรรยาย (Accessibility) -->
   <div class="bar">
     <button id="btnRotateLeft" aria-label="หมุนแมวซ้าย">↶ หมุนซ้าย</button>
+    <button id="btnRotateAuto" aria-label="หมุนแมวต่อเนื่อง">🔄 หมุน</button>
     <button id="btnRotateReset" aria-label="รีเซ็ตมุมแมว">↺ กลาง</button>
     <button id="btnRotateRight" aria-label="หมุนแมวขวา">หมุนขวา ↷</button>
     <button id="btnSound" class="on">🔊 เสียง: เปิด</button>
@@ -200,14 +201,38 @@
     });
 
     const cat = $('#cat');
-    let catAngle = 0;
+    let catAngle = 0, autoSpin = false, spinDirection = 1, previousFrame = 0;
     const setCatAngle = angle => {
       catAngle = angle;
       cat.setAttribute('rotation', `0 ${catAngle} 0`);
     };
-    $('#btnRotateLeft').addEventListener('click', () => setCatAngle(catAngle - 45));
-    $('#btnRotateRight').addEventListener('click', () => setCatAngle(catAngle + 45));
+    $('#btnRotateLeft').addEventListener('click', () => {
+      spinDirection = -1;
+      setCatAngle(catAngle - 45);
+    });
+    $('#btnRotateRight').addEventListener('click', () => {
+      spinDirection = 1;
+      setCatAngle(catAngle + 45);
+    });
     $('#btnRotateReset').addEventListener('click', () => setCatAngle(0));
+
+    const btnAuto = $('#btnRotateAuto');
+    btnAuto.addEventListener('click', () => {
+      autoSpin = !autoSpin;
+      btnAuto.classList.toggle('on', autoSpin);
+      btnAuto.textContent = autoSpin ? '⏸️ หยุดหมุน' : '🔄 หมุน';
+      previousFrame = performance.now();
+    });
+
+    function animateCatRotation(now) {
+      if (autoSpin) {
+        const elapsed = Math.min((now - previousFrame) / 1000, 0.05);
+        setCatAngle(catAngle + spinDirection * elapsed * 45);
+      }
+      previousFrame = now;
+      requestAnimationFrame(animateCatRotation);
+    }
+    requestAnimationFrame(animateCatRotation);
   </script>
 </body>
 </html>
